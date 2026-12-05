@@ -1,0 +1,18 @@
+# Despliegue en Render (https://render.com) -> Blueprint
+services:
+  - type: web
+    name: pingallery-pwa
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build && cd server && npm install
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: VAPID_SUBJECT
+        value: mailto:tu-correo@ejemplo.com
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
